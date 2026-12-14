@@ -1,0 +1,20 @@
+IoT Apps
+Obtention:
+Server.js
+Gateway.js
+Device.js
+Application.js
+
+
+Utilisation:
+Architecture en arbre : server <- gateway <- gateway … <- device
+Toujours lancer le parent du noeud avant
+Serveur : 
+$node server.js --local_ip "127.0.0.1" --local_port 8080 --local_name "srv"
+Gateway
+$node gateway.js --local_ip "127.0.0.1" --local_port 8181 --local_name "gwi" --remote_ip "127.0.0.1" --remote_port 8080 --remote_name "srv"
+$node gateway.js --local_ip "127.0.0.1" --local_port 8282 --local_name "gwf1" --remote_ip "127.0.0.1" --remote_port 8181 --remote_name "gwi"
+Device
+$node device.js --local_ip "127.0.0.1" --local_port 9001 --local_name "dev1" --remote_ip "127.0.0.1" --remote_port 8282 --remote_name "gwf1" --send_period 3000
+Application
+$node application.js --remote_ip "127.0.0.1" --remote_port 8080 --device_name "dev1" --send_period 5000

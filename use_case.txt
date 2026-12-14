@@ -1,0 +1,78 @@
+Quels sont les uses cases possibles ? 
+
+1 - En tant que user je veux que l'info soit transmise en un minimum de temps. 
+2 - Je veux que le trafic soit dirige vers des pods de secours en cas de gros trafic. 
+3 - plusieurs noeuds ou pas ? 
+4 - 
+5 - 
+
+
+autonomic computing : 
+
+1 - comment collecter les infos sans surcharger le reseau ? 
+2 - Analyser la data : programme qui prend les doonnees en entre et qui ressort une possible solution. 
+3 - comment deployer les solutions rapidement ? qui gere les pertes possibles ? 
+4 - Retour a la normal == solutions def ? pour combien de temps ? Annule la redirection du trafic par exemple. 
+5 - a quel point intervenir dans l'architecture ? 
+6 - autoscaling vertical and horizontal de k8s. Quand le faire ? 
+7 - istio sert a gerer les flux au dela de k8s. 
+8 - Le general controller peut controller le delai entrant de la gateway ? 
+
+Faire un general controller pour gerer a la fois istio et k8s afin de gerer les reseau via istio et la maintenabilite via k8s. 
+
+Cluster k8s : 
+
+si la gateway est charge deployer une autre ? supp les flux ? detecter via le monitoring. 
+
+trop de requete http entrant == probleme.
+trafic ? gateway intermediare ? autoscaling vertical et horizontal ? quels sont les solutions ??
+
+controle plan de k8s == maintiens l'etat d'un cluster k8s. Quand agir quand il y ' a un probleme ? 
+mesurer quand c'est ok ou tout fonctionne et si jamais c'est pas normal alors on reagit.
+
+
+
+                   z3
+                   |
+app -> server --> (g1) --> z1 
+                   |
+                   z2
+
+hyp1 : intervention transparante. 
+hyp2 : tout est en http
+
+TOUT LES USES CASES : 
+
+adaptation : 
+
+uc1 : deployer 2eme gateway -> zone 1 ou alors la zone2 et zone 3 
+uc2 : Scaling vertical 
+uc3 : Scaling horizontal ( avec load balancing avec du round robin)
+uc4 : delestage flux des z2 et z3 (radical)
+uc5 : deployer un scheduler en amont de la gateway intermediaire.
+uc6 : mise en tampon des flux z2 et z3 (memoire tampon en amont de la gi c'est nomme aussi delayer) 
+uc7 : adaptation des flux applicatifs. (le prof aime pas)
+
+
+monitoring : 
+
+ 
+m1 : debit sortant des gi finals. 
+m2 : observation cpu et ram de la gi (tout les noeuds middleware) ( depasse certains seuil ) (monitoring des ressources)
+m3 : monitoring du temps de reponse de la gi
+m4 : errors qui sortent de la gi (taux d'erreur de de timeout) (monitoring de temps d'erreur / timeout ) 
+m5 : somme de temps de meme message entre plusieurs segements : c'est d'un meme paquet. (monitoring app-dev de bout en bout)
+
+uc6 m4 
+
+diag de sequence -> qui va faire quoi ? etude comment le faire ? 
+voir dans le fihier --> y'a des trucs a remplir. 
+
+
+
+
+
+
+
+
+
