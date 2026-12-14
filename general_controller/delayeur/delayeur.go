@@ -9,7 +9,6 @@ buffer := make(chan Message, 1000)
 
 // buffer qui permet de stocker les messages entrants avant de les traiter
 
-
 go func() {
 	for {
 		select {
